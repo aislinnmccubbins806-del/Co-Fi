@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/companion.schema.json",
+  "title": "Companion Game State",
+  "type": "object",
+  "required": ["version", "companionMood", "companionEnergy", "levelId", "unlockedSections", "coins", "completedQuests", "lastQuestId", "updatedAt"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "companionMood": {"type": "string", "enum": ["calm", "tired", "curious", "encouraged", "celebrating"]},
+    "companionEnergy": {"type": "integer", "minimum": 0, "maximum": 100},
+    "levelId": {"type": "string", "minLength": 1},
+    "unlockedSections": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "coins": {"type": "integer", "minimum": 0},
+    "completedQuests": {"type": "array", "items": {"type": "string"}},
+    "lastQuestId": {"type": ["string", "null"]},
+    "updatedAt": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

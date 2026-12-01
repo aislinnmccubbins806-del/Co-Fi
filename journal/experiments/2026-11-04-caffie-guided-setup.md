@@ -1,0 +1,5 @@
+# Caffie uses guided agent setup
+
+Replaced `/caffie`'s manual command checklist with the shared agent setup state machine. The session name defaults to Caffie and the caffie template is selected before provider choice. Choosing a provider leads directly to editable instruction review, followed by explicit session creation, model selection, and the first task. `/caffie PROVIDER` skips provider choice; `/coffi` is an alias. No saved role is created or overwritten, no permission mode changes, and no instructions are sent before the shared workflow's start step. An existing setup cannot be silently replaced.
+
+Focused tests cover provider selection, preset template review, editable context, alias behavior, repeated setup protection, and no role creation, provider start or prompt during review. The existing shared workflow tests cover model selection and first-task delivery. Documentation now describes this flow instead of the old role creation checklist. No authenticated model tests were run for this change.

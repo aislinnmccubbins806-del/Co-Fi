@@ -1,0 +1,11 @@
+# FigCraft scoped design adapter
+
+Implemented a Rust FigCraft validation module and exposed eleven dedicated design tools through the existing Craft review service. Python discovery and Caffie guidance include FigCraft. Schemas retain native constraints while closing unknown top-level arguments and restricting property bags to supported scalar style fields. Generic command/batch, pointer/key, live-app and variable-sidecar overrides remain excluded.
+
+`create_node.path` is validated as bounded SVG geometry and omitted only from the derived file-check object; the original request is preserved for review and native dispatch. String document selectors are checked as file paths, while nonnegative integer IDs are retained as selectors. Other path fields still use shared workspace containment. Both staging and dispatch recheck file arguments. The process starts headlessly with native automation read/write roots.
+
+Validation: the focused Rust FigCraft test passed; release Craft service rebuilt offline. All eleven native Craft hub tests passed in 20.286 seconds. The new FigCraft test verifies schema-valid SVG/text creation, outside-path/unsupported-property/control rejection, denied save without a file, approved native save, fresh-process reopening with names/text preserved, and PNG export signature.
+
+This does not prove visual quality, general import fidelity, broad format support, authenticated model authoring or FigCraft tmux behavior. Native roots are not an OS sandbox. The most recent standalone wheel predates FigCraft and needs rebuilding before installed-release claims.
+
+Terminal follow-up: added `--figcraft` to the real tmux verifier and ran `python scripts/verify-tmux-startup.py --rust-provider --figcraft`. Passed guided Caffie fixture setup, native SVG/text creation, denied save with no output, approved save, PNG export/signature, local `/image --inspect`, agent close, setup cancellation, quit, session removal and temporary-directory cleanup. No model account was used. A bounded review confirmed the derived file arguments are checked at both staging and dispatch while the frozen original SVG request is retained; this was not an independent security audit. The wheel and visual/live-model gaps remain open.

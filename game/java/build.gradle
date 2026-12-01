@@ -1,0 +1,9 @@
+plugins {
+    id 'java'
+}
+
+group = 'local.cofai'
+version = '0.1.0'
+
+// Optional future adapter. No Java code or dependency is required by the first release.
+

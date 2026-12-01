@@ -1,0 +1,5 @@
+# SoundCraft through the real terminal review panel
+
+`python scripts/verify-tmux-startup.py --rust-provider --soundcraft` passed. The driver generated a 0.1-second 48 kHz tone in a disposable workspace, opened `/app new soundcraft musician`, and used the real keyboard review panel for session creation, audio import, denied save, approved save and WAV export. Denial produced no file. Approved save produced a nonempty native session; export produced a non-silent 48 kHz, 16-bit, 4,800-frame WAV. Source bytes were unchanged.
+
+The run also exercised guided Caffie setup with a local ACP fixture through the Rust provider service, then closing during setup, restarting setup, normal hub quit, tmux session removal and temporary-directory cleanup. No native playback, recording, account, paid model or network call was involved. This verifies keyboard orchestration of the real SoundCraft helper; listening quality and model-authored audio remain unverified. Native save/fresh-process reopen is separately covered by the SoundCraft verifier.

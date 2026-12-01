@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/terminal-input-request.schema.json",
+  "title": "Cof-Ai terminal input proposal, version 1",
+  "description": "Parameters for experimental.input.propose. A proposal does not authorize a write or advertise an ACP capability. The Rust gate also enforces an 8192-byte UTF-8 limit and requires the owning live session and writable command.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "session", "proposal_id", "input"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "session": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9_-]+$"},
+    "proposal_id": {"type": "integer", "minimum": 1, "maximum": 18446744073709551615},
+    "input": {"type": "string", "minLength": 1, "maxLength": 8192,
+              "description": "At most 8192 UTF-8 bytes. Input is sensitive; ordinary audit and inbox entries must not contain it."}
+  }
+}

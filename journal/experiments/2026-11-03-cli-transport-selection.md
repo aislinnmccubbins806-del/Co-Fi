@@ -1,0 +1,5 @@
+# Provider transport selection in the CLI
+
+Added `/transport` to inspect the selection, `/transport rust [SERVICE_PATH]` to opt new sessions into the Rust provider service, `/transport python` to choose Python even when the environment variable is set, and `/transport environment` to return to environment-based selection. Selection is in memory and captured for each new session, including while a role preflight runs. Existing sessions and their permissions are unchanged. The default remains Python unless the existing explicit environment override is configured.
+
+Terminal tests covered selection, invalid paths, environment override and the role-preflight race. A hub integration test ran independent Python and Rust-backed local sessions. Installed OpenCode passed simulated separate turns, explicit permission rejection, reviewed sharing, cancellation and restoration after Rust was selected through `/transport`; no authenticated service was contacted. Codex and Claude selection was checked at adapter construction, not against authenticated providers.

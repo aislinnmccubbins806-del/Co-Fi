@@ -1,0 +1,7 @@
+# Guided agent setup
+
+Implemented `/new agent [PROVIDER] [NAME]` as provider selection, local context or template draft, review, session creation, model selection, and first task. `/setup` shows the current step; cancel drops the draft without silently closing an existing session. A template is copied as session-local instructions; saved workspace roles and permissions are unchanged. Context is sent once with the first task, or explicitly alone via `/setup start`. No prompt is sent during startup or model discovery.
+
+The frontend state machine reuses existing manager and transport operations, including the Rust service selection. No additional Python provider transport was introduced. ACP model changes wait for their acknowledgement; Codex's synchronous local selection is labeled as unverified until a real turn. Model errors do not advance to work. Session identity and selected-recipient checks prevent context from going to another agent. Workspace changes require cancelling setup. `/agent new` and existing `/New Agent` invocations with advanced flags keep direct-start behavior.
+
+Validation: the full CLI regression ran 501 tests successfully with three skips. Focused tests cover no early send, template review and cancellation, staged context plus first-task delivery, deferred and local model selection, model errors, wrong-session protection, and retention of context when a send is rejected. These are local tests; authenticated provider model access was not tested.

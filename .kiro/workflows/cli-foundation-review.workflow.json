@@ -1,0 +1,15 @@
+{
+  "name": "cli-foundation-review",
+  "description": "Read-only review of a CLI foundation change against the safety and data contracts.",
+  "inputs": {
+    "change": "prompt"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "review-foundation",
+      "agent": "wf-planner",
+      "prompt": "Review the requested change: {{change}}. Read the applicable .kiro/steering files, .kiro/specs, and relevant implementation. Do not edit files, run commands, launch providers, or transmit context. Return a concise review covering requirements, safety risks, missing tests, and acceptance evidence."
+    }
+  ]
+}

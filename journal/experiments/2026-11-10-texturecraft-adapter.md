@@ -1,0 +1,17 @@
+# TextureCraft painting and textured assets
+
+Installed `C:/Program Files/TextureCraft/texturecraft-cli.exe` advertises headless MCP with workspace read/write roots and relative file arguments. Catalogue, command descriptions, probe responses and artifacts are under `.tools/texturecraft-discovery-j57jixte`.
+
+The first probe supplied a custom 128x128 viewport and received 27 paint stamps, but before/after exports had identical pixels and the reopened layer had no painted tiles. That is not accepted as successful painting. A subsequent default-viewport probe using 1280x800 coordinates changed decoded texture pixels. Fill-layer edits also changed decoded color maps. The helper therefore exposes the verified fixed viewport only; the custom-viewport behavior remains unresolved. A stamp count alone is never sufficient verification.
+
+A painted .tcraft project reopened in a fresh native process and reproduced all five exported PNG maps pixel-for-pixel. This is native save/reopen evidence; importing existing projects is not yet exposed by the Cof-Ai adapter.
+
+The Rust adapter provides built-in meshes, bounded paint strokes, fill/paint layer creation, explicit layer selection, base-color fill edits, undo/redo, project saves, PNG map exports and GLB export with embedded textures. All operations pass through frozen single-use review. Imports, arbitrary commands, live bridges, custom viewports, baking and viewport renders remain unconnected. Names/colors/coordinates/resolutions and command parameters have restricted schemas and runtime checks.
+
+Relative-path validation and generated PNG destination checks were extracted from MaterialCraft into shared `craft_paths.rs`. Original reviewed relative arguments still go to the native app; resolved paths are used only for checks. Staging and dispatch both check containment. Native roots are not an OS sandbox. Independent bounded review found no actionable schema/path/approval regression, including the shared path extraction. Live symlink behavior remains unverified in this Windows environment.
+
+The native hub test passed paint changes, fill changes, layer selection, undo/redo, state inspection, denied export without directory creation, project saving, and a GLB whose JSON has mesh data and embedded image buffer views with no external image/buffer URIs. It also rejected imports, arbitrary commands, unsupported custom viewport, out-of-bounds points, outside/absolute output paths and oversized exports. The Rust library suite passed 74 tests with one normal-profile credential test ignored. No authenticated model was used.
+
+Help, Caffie guidance and manuals describe the exact scope. Existing distribution wheels need rebuilding. Broader creation/import/control capabilities, visual review and live-model authoring remain unfinished.
+
+Final terminal verification: `python scripts/verify-tmux-startup.py --rust-provider --texturecraft` passed Caffie fixture setup, native project creation, keyboard export denial/approval, decoded paint changes, project saving, GLB embedded-image checks, local image browsing, setup cancellation, quit, session removal and temporary-project cleanup. The full installed Craft integration suite then passed all sixteen tests (84.339 seconds), including MaterialCraft with the extracted path checker. The release Craft service was rebuilt offline with one build job. This is not a fresh run of the entire Python suite or every Rust binary test.

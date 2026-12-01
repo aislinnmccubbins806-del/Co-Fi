@@ -1,0 +1,9 @@
+# LightCraft native image workflow discovery
+
+Inspected installed `C:/Program Files/ArtCraft/LightCraft/lightcraft-cli.exe --help`, its controls catalogue and compact MCP catalogue. `mcp --help` is rejected by this build; top-level help documents headless `mcp --compact`. No automation file-root options are advertised. Initialized MCP protocol `2024-11-05` and saved the tool catalogue to `.tools/lightcraft-discovery-089ecqqj/catalogue.json`.
+
+The interface includes dedicated import, select/query, develop, crop and export helpers, but also generic commands and hazardous-for-a-general-wrapper options such as moving imported originals, arbitrary destination folders, external photo-library integration, export presets and nested settings. Do not expose the whole catalogue without constraints.
+
+Ran a direct native probe in `.tools/lightcraft-native-mx1ksd6d`: generated a complete 64x64 RGB PNG; imported in add mode; exported a baseline PNG; set `light.exposure` to 1.0; read develop state; exported the edited PNG; closed transport. Both outputs have 64x64 PNG headers and different bytes; the original bytes are unchanged. Full call results are in `report.json`. Independent Pillow decoding found center RGB values (64,96,128) before and (90,132,175) after, confirming an actual pixel brightness change rather than only a file-metadata difference.
+
+This is native-interface evidence, not a Cof-Ai helper/approval test or visual-quality review. LightCraft remains detected-only. The adapter needs closed tool schemas, explicit workspace file inputs/outputs, bounded editing values and no move/arbitrary-command/external-library options. Lack of native roots must remain disclosed; do not describe wrapper checks as an OS sandbox. Persistence/reopen, review denial and terminal interaction remain to be implemented and verified.

@@ -1,0 +1,13 @@
+# Reviewed LightCraft image editing
+
+Added a Rust LightCraft contract for seven dedicated tools: import, doc_inspect, list_controls, select_photos, get_develop, set_develop and export. Closed schemas and runtime checks allow regular workspace PNG/JPEG imports in add mode, bounded light controls, and explicit PNG exports. No arbitrary command/batch, move/copy, preset, nested develop settings or external photo-library action is exposed. The headless launch uses `mcp --compact` without a persistent library or live attachment.
+
+Each native call retains explicit review. Imported file references are tracked (maximum 64) and passed through workspace-path checks on subsequent calls, including before dispatch; current arguments are also revalidated before dispatch. Native file roots are not advertised, and these wrapper checks are not an OS sandbox. In-memory edits must be exported before closing.
+
+Focused Rust LightCraft validation passed; release Craft service rebuilt offline. All twelve native Craft hub tests passed in 21.654 seconds. New coverage validates exposed schemas, rejects move/outside import, unknown tools, nested settings, out-of-range controls and addToPhotos; denial creates no output; approved import/exposure/export produces 64x64 PNGs with increased decoded center brightness and unchanged original bytes. Pillow is now declared in the optional test dependencies for this independent pixel check.
+
+Python discovery, `/app schema lightcraft`, Caffie guidance and the manual are updated. The current standalone wheel predates FigCraft and LightCraft. Terminal, visual, persistent-library and authenticated-model checks remain open.
+
+Terminal follow-up: `python scripts/verify-tmux-startup.py --rust-provider --lightcraft` passed using disposable images and the real keyboard review panel. Denied export produced no file; approved baseline/edit exports preserved dimensions, increased decoded pixel brightness and left source bytes intact. Local image inspection, helper close, guided setup cancellation, quit, session removal and temporary-project cleanup passed. No model account was involved. A bounded independent code review was requested separately; this terminal result does not imply that review has completed.
+
+Independent review subsequently completed with no actionable validation/path escape or unintended-action defect found. It covered closed arguments, add-only image bounds, controls, export bounds, stage/run paths, tracked sources and single-use approval. The reviewer did not rerun native tests. Import references are recorded before receiving a native result, so failed dispatched imports conservatively consume the 64-reference budget; the manual now explains this. The lack of native roots remains a limitation.

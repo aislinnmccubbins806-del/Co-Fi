@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/terminal-input-proposal-result.schema.json",
+  "title": "Cof-Ai terminal input proposal result, version 1",
+  "description": "The initial policy state for one input proposal. Approved is not delivery; pipe acceptance is reported separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "input_id", "state"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "input_id": {"type": "integer", "minimum": 1, "maximum": 18446744073709551615},
+    "state": {"enum": ["pending", "approved", "denied"]}
+  }
+}

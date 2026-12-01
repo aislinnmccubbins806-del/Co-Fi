@@ -1,0 +1,9 @@
+# Custom game included in the installed release
+
+The wheel build copies canonical custom-engine modules and its six artwork files into `companion_cli.game`. `cof-ai-game` launches the installed game; source editable installs use a launcher for the existing `game.custom_engine` modules. Asset paths derive from the module location rather than requiring the current directory to be the repository. Tk resource paths use relative paths when possible to retain working Windows/OneDrive handling.
+
+Game-to-CLI calls keep the selected workspace as an explicit argument while running Python from the trusted runtime directory. This prevents a workspace-local `companion_cli` package from replacing installed code through Python's current-directory search. The source game launcher similarly uses the checkout as its launch directory while passing the caller's directory as the default workspace.
+
+`python scripts/verify-clean-cli-install.py --run --with-rust --wheel` passed all 15 checks in `.tools/clean-cli-install-787jbmnz/report.json`. Copied CLI source was moved away before execution. `cof-ai-game --smoke-test` loaded the actual sprites and all five backgrounds and rendered game/Workbench/agent frames. A separate installed-game fixture ran init/sweep/quest/accept/complete/export, verified the completed quest and unchanged project fixture, with an intentionally failing project-local shadow package present. No provider or model was launched.
+
+All nine canonical custom-engine tests also passed (24.738 seconds) after the changes. An initial run caught Tk rejecting absolute Windows resource filenames; the relative-path conversion fixed this and was retested. Human visual/gameplay review, other operating systems and clean-machine Tk prerequisites remain open. This is still the custom engine, not Godot.

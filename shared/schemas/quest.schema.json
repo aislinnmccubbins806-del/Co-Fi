@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/quest.schema.json",
+  "title": "Companion Quest",
+  "type": "object",
+  "required": ["id", "title", "description", "reason", "completionCriteria", "estimatedEffort", "status", "sourceEvidence", "createdAt", "completedAt"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^quest-[a-f0-9]{10}$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 500},
+    "reason": {"type": "string", "maxLength": 500},
+    "completionCriteria": {"type": "array", "items": {"type": "string", "maxLength": 300}, "minItems": 1},
+    "estimatedEffort": {"type": "string", "enum": ["small", "medium"]},
+    "status": {"type": "string", "enum": ["proposed", "accepted", "completed", "blocked", "skipped"]},
+    "sourceEvidence": {"type": "array", "items": {"type": "string", "maxLength": 500}},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "completedAt": {"type": ["string", "null"], "format": "date-time"},
+    "editedAt": {"type": "string", "format": "date-time"},
+    "blockReason": {"type": "string", "maxLength": 500}
+  },
+  "additionalProperties": false
+}

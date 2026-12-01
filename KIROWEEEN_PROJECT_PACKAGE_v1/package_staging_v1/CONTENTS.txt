@@ -1,0 +1,17 @@
+Cof-Ai Developer Companion Project Package
+
+Contents:
+
+- KIRO_PROJECT_SPEC.md — agent handoff and implementation specification
+- concept-art/three-pixel-companions.png — character concept sheet
+- concept-art/palette-and-materials.png — palette and materials reference
+- concept-art/background-meadow.png — enchanted twilight meadow background
+- concept-art/background-observatory.png — cliffside observatory workshop background
+- concept-art/background-data-cavern.png — glowing crystal data cavern background
+- concept-art/platformer-terrain-and-collectibles.png — platforms, water, waterfalls, coins, and level kit assets
+
+The specification is the source of truth for the first implementation pass. The images are visual references for the game, UI, characters, and level assets.
+
+Architecture clarification: the first release is a local desktop game built with a free pixel game engine (Godot/GDScript preferred) connected to the Python CLI. It is not a browser app and does not require a hosted service or local web server.
+
+Product name: Cof-Ai (local developer companion).

@@ -1,0 +1,9 @@
+# Versioned Rust command status
+
+The actual Windows Rust service now advertises status version 1 and includes a version field in command-status results. A shared schema describes launching, running and finished states, byte counts, truncation, audit recording and observed outcome variants. Output bytes remain a separate bounded retrieval operation; the status describes observations, not approval or a guarantee of command success.
+
+The Python client accepts unversioned legacy services, verifies the marker when advertised, and rejects incompatible values. Tests validate actual Rust statuses for exit, cancellation and failed start, reject malformed status examples, exercise legacy and incompatible version behavior, and run the hub's user-command and ACP bridge tests.
+
+Follow-up: the separate Python proposal validator now accepts versions 1 and 2, snapshots environment overrides in immutable redacted objects, enforces the byte and UTF-16 limits, and uses Windows `CompareStringOrdinal` for duplicate names. Shared-schema tests and a real Rust backend check compared representative valid and invalid proposals, including Unicode names. It performs no execution or approval and does not resolve the executable; the Rust backend remains authoritative for live commands. Broader cross-platform and boundary verification remains open.
+
+Additional Windows verification compared 34 boundary cases directly with the real Rust service, covering argument counts and lengths, timeout and output limits, workspace paths, environment entries and the UTF-16 block limit. Both validators agreed with the expected results. The comparison only treats a provider RPC rejection as an invalid request; a transport failure fails the test. The focused Rust backend suite passed 11 tests, and the Python request suite passed seven with one environment-dependent skip. Other platforms remain unverified.

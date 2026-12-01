@@ -1,0 +1,7 @@
+# Role setup terminal walkthrough
+
+In an isolated workspace and profile, opened the actual hub in a Windows pseudo-terminal with the Rust role backend. Created a tester role, customized its mission, and started a local ACP fixture with `/New Agent local-acp role-check --role demo`. The hub displayed the customized role and its advisory `ask` recommendation, said no instructions had been sent, and showed the session ready without a fixture turn. After `/role apply`, the fixture responded and produced its fixture-only review request; an explicit denial completed the turn.
+
+The fixture does not check whether the role content was obeyed, and this walkthrough does not independently verify every byte delivered to the fixture. Existing role fixtures cover reviewed content delivery. No authenticated model, external action or tmux session was used.
+
+Capture follow-up: two separate local ACP fixture processes recorded prompts in separate files. In the Windows pseudo-terminal, a customized role was staged for the first session; starting the second and attempting `/role apply` there was rejected, and neither fixture had received a prompt. After switching back and explicitly applying the role, only the first fixture received a prompt. Its text matched the formatted role fields stored in the disposable workspace exactly, including the customized mission; the second fixture still had no prompt. Both fixtures were local and no model or tmux was used. The test checks instruction delivery and isolation, not provider compliance.

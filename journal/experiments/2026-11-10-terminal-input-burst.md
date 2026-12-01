@@ -1,0 +1,9 @@
+# Installed terminal input investigation
+
+Investigated the earlier partial-command observation instead of assuming a production input-loss bug. Added opt-in `--input-burst` to the real tmux verifier. It sends a 665-character quoted/punctuated prompt and checks the fixture's recorded ACP request for exactly one intact user message. Caffie intentionally prepends a live tool guide: the first assertion incorrectly compared that entire block with the user text; inspection showed the user text was already intact. The verifier now checks the guide prefix and exact separate user portion.
+
+Installed wheel used: `.tools/clean-cli-install-raqh1rdw/checkout/.venv/Scripts/python.exe`. The normal run passed with 3.20 seconds from input dispatch through readiness check, including harness calls. A combined `--rust-provider --input-burst --layout --plain` run passed with 2.78 seconds including harness calls. These timings are not UI latency benchmarks.
+
+The combined run also passed recipient/composer/inbox navigation at 80x24, 40x24, 40x12 and 110x30; plain output without SGR styling; full review detail access at 40x12; no response to unselected Enter; exactly one explicit denial; and immediate new-setup input after an agent close without waiting for its acknowledgement. No extra model prompt was sent by close/setup. Quit, tmux session removal and temporary-project cleanup passed.
+
+No production input code changed. These cases did not reproduce data loss, but do not establish every terminal, clipboard, Unicode or high-volume input path. The partial-command root cause remains unproven. The source manual now documents the repeatable test and moves contradictory early tmux notes under historical observations. The already-built wheel retains its older verification manual; application code remains unchanged.

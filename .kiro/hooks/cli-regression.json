@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run fixture CLI checks after CLI source changes",
+      "description": "The tests use disposable fixture copies and a temporary app-data root; they never scan or write into real projects.",
+      "trigger": "PostFileSave",
+      "matcher": "agent-cli/src/companion_cli/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cmd /c scripts\\test-all.cmd"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "Journal decision reminder",
+      "description": "Keep the development journal current when the session makes a meaningful architecture or safety decision.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Check whether this session made a meaningful architectural, safety, or product decision. If yes, add a dated entry to journal/ using the project template, summarizing the actual decision and evidence. Do not invent Kiro involvement or claim checks ran when they did not."
+      }
+    }
+  ]
+}

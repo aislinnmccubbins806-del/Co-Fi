@@ -1,0 +1,9 @@
+# Craft Anything restricted discovery
+
+Inspected the installed `C:/Program Files/Craft Anything/craft-anything-cli.exe`. This is an investigation/rebuild tool, not another graphics editor. Its MCP mode supports `--restricted` and `--clean-room`, but does not advertise workspace read/write roots comparable to the creative apps. Restricted mode alone still lists settings, project management and other tools that Cof-Ai must not expose indiscriminately.
+
+Discovery launched MCP with restricted/clean-room mode, all-tool discovery and a disposable workspace project. No code-running, browser/capture, account, registration or machine-control operation was invoked. The catalogue (74 tools) is saved under `.tools/craft-anything-discovery-wi_j2ep1`.
+
+A local-only native probe wrote an investigation brief, used `web_pixels_compare` on copies of two previously generated TextureCraft PNG maps, and wrote a Markdown report. Native evidence reported 14,880 differing pixels out of 16,384, with input SHA-256 hashes and the comparison operation recorded in the report's evidence ledger. This is a measured pixel difference, not a judgment of visual quality or proof that the user's creative brief was met. Responses and the report remain in the discovery folder.
+
+Craft Anything remains detected-only in Cof-Ai. Proposed next integration: an explicit allowlist for bounded local PNG comparison, investigation notes and reviewed workspace report output, with a separate project per helper. It must exclude permission delegation, settings changes, project deletion, web/capture, external code execution and paid asset tools. File paths and image size/dimensions need wrapper checks at staging and dispatch because native workspace file roots are not advertised. No finished adapter or live-model capability is claimed here.

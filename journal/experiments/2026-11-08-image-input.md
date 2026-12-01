@@ -1,0 +1,7 @@
+# Explicit image input
+
+Added `/image "PATH.png" QUESTION` so the selected ACP agent can receive an actual image content block, rather than only a path or a tool's textual report. The existing ACP adapter checks the provider's advertised `promptCapabilities.image` before accepting the image. This covers compatible ACP providers such as OpenCode/Kiro when their active configuration advertises support; it does not promise vision for every selected model. Codex, Claude and API chat image submission are not implemented by this change.
+
+Rust `cofai-image` owns local reading, workspace containment, file and size checks, PNG header/dimension checks and base64 packaging. It has no network or write operations. Limits are 400 KiB and dimensions from 1 through 4096; packaging does not fully decode pixels or validate PNG CRCs. Python handles the command and feeds the packaged image into the existing provider transport. Transcript and saved local logs retain the question and image reference/size, not base64. Only the selected recipient receives the image; exports are never attached automatically.
+
+The release image executable was built offline. Native packaging tests verify exact bytes, invalid/oversized input rejection and outside-workspace rejection. ACP fixture tests verify capability rejection and actual image block structure. Hub tests exercise explicit recipient selection and post-submission logging failure without retries. No paid model or external image upload was used for these tests; a real vision response remains unverified.

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cof-Ai imported ACP startup report v1",
+  "description": "Reported startup observations only; neither authenticated-service proof nor executable instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "check", "provider", "scope", "steps", "profile_lookup", "model_prompt_sent"],
+  "properties": {
+    "version": {"const": 1, "type": "integer"},
+    "check": {"const": "acp_startup"},
+    "provider": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_-]+$"},
+    "scope": {"const": "local_process"},
+    "profile_lookup": {"enum": ["available", "unavailable", "unsupported"]},
+    "model_prompt_sent": {"const": false},
+    "steps": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "prefixItems": [
+        {"$ref": "#/$defs/step", "properties": {"name": {"const": "process_start"}}},
+        {"$ref": "#/$defs/step", "properties": {"name": {"const": "initialize"}}},
+        {"$ref": "#/$defs/step", "properties": {"name": {"const": "session_new"}}},
+        {"$ref": "#/$defs/step", "properties": {"name": {"const": "cleanup"}}}
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"steps": {"prefixItems": [{"properties": {"status": {"enum": ["failed", "not_run"]}}}]}}},
+      "then": {"properties": {"steps": {"prefixItems": [{}, {"properties": {"status": {"const": "not_run"}}}]}}}
+    },
+    {
+      "if": {"properties": {"steps": {"prefixItems": [{}, {"properties": {"status": {"enum": ["failed", "not_run"]}}}]}}},
+      "then": {"properties": {"steps": {"prefixItems": [{}, {}, {"properties": {"status": {"const": "not_run"}}}]}}}
+    }
+  ],
+  "$defs": {
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "status"],
+      "properties": {
+        "name": {"enum": ["process_start", "initialize", "session_new", "cleanup"]},
+        "status": {"enum": ["passed", "failed", "not_run"]}
+      }
+    }
+  }
+}

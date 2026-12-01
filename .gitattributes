@@ -1,0 +1,5 @@
+# cmd.exe label parsing requires Windows line endings.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# Keep shell launchers runnable under Git Bash and Unix shells.
+*.sh text eol=lf

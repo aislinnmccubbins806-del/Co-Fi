@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/project-state.schema.json",
+  "title": "Companion Project State",
+  "type": "object",
+  "required": ["projectId", "workspacePath", "scannedAt", "summary", "signals", "evidence", "recommendedQuestId"],
+  "properties": {
+    "projectId": {"type": "string", "minLength": 1},
+    "projectName": {"type": "string", "minLength": 1, "maxLength": 255},
+    "workspacePath": {"type": "string", "minLength": 1},
+    "scannedAt": {"type": "string", "format": "date-time"},
+    "summary": {"type": "string"},
+    "signals": {"$ref": "#/$defs/signals"},
+    "evidence": {"type": "array", "items": {"type": "string", "maxLength": 500}, "maxItems": 20},
+    "recommendedQuestId": {"type": ["string", "null"]},
+    "openTasks": {"type": "array", "items": {"type": "string", "maxLength": 240}, "maxItems": 100}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "signals": {
+      "type": "object",
+      "required": ["unfinishedTasks", "blockedTasks", "recentChanges", "uncommittedChanges", "contextSwitchSignals"],
+      "properties": {
+        "unfinishedTasks": {"type": "integer", "minimum": 0},
+        "blockedTasks": {"type": "integer", "minimum": 0},
+        "recentChanges": {"type": "integer", "minimum": 0},
+        "uncommittedChanges": {"type": "integer", "minimum": 0},
+        "contextSwitchSignals": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  }
+}

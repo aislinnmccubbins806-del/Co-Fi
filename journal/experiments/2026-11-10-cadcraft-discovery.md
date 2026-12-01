@@ -1,0 +1,9 @@
+# CADCraft headless discovery and native roundtrip
+
+Inspected installed `C:/Program Files/ArtCraft/CADCraft/cadcraft-cli.exe --help` and `mcp --help`. The CLI exposes headless MCP and a separate live-app bridge. It advertises a configurable settings folder, but no automation file roots. Launched headless MCP with `--config-dir` under a disposable workspace; protocol `2024-11-05` initialized and the catalogue was saved at `.tools/cadcraft-discovery-tei4lg9b/catalogue.json`.
+
+The catalogue includes unrestricted execute, command-line and script entrypoints; these must not be exposed without a command-specific contract. Dedicated new/save/open/inspect/query/render/text-search helpers also exist. Read command parameter descriptions for line, circle, rectang, text, undo and redo to identify structured creation primitives.
+
+Ran a direct native probe under `.tools/cadcraft-native-a2be39s9`: new metric drawing; closed four-point line outline; center/radius circle; text label; DXF save; SVG and PNG exports; native process close; fresh process open of the saved DXF; text search and geometry inspection. All calls succeeded, DXF was nonempty, SVG parsed, PNG signature matched and the reopened text search contained `COFAI-CAD-CHECK`. Full calls/results are retained in `report.json`. All outputs and configuration paths were disposable; no personal drawing was used.
+
+CADCraft remains detected-only in Cof-Ai. This is interface/roundtrip evidence, not review-gate, scope-enforcement or visual-quality evidence. The next adapter work is bounded geometry/text command schemas, explicit export path enforcement, no unrestricted script/command-line/live connection, and disclosure that wrapper checks are not an OS sandbox. Opening arbitrary CAD files needs separate consideration because the native process advertises no read roots.

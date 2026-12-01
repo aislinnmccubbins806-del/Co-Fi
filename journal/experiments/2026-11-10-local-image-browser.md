@@ -1,0 +1,9 @@
+# Local image browser
+
+Added `/image --list [DIRECTORY]` to connect creative-app exports with the existing image inspection, submission and comparison workflows. Rust owns directory access, workspace containment, bounded reads and header checks. Python renders relative paths and metadata or attachment rejection reasons in the scrollable session view. Caffie's connected-tools guidance and CLI help/manual describe the command.
+
+The default is the selected session's workspace. Listing examines one directory only, skips links and subdirectories, accepts PNG/JPG/JPEG filename candidates, and checks format from bytes. It stops at 50 candidates or 1000 directory entries and labels partial results. Busy and text-only sessions can browse after setup. No model request, automatic attachment, image decoding or recursive search occurs. Local inspection now avoids generating base64 internally as well as omitting it from output.
+
+Validation: two Rust image unit tests passed; the release image binary was rebuilt offline with one build job. All eleven Python image tests passed, including mixed valid/invalid/oversized files, nested-directory selection, containment rejection, bounded output, no binary data and no provider submission. The final Python run also covered the scroll-to-start integration. Real tmux with `--rust-provider --images --codex-images` exercised browsing with a spaced filename and confirmed unchanged provider prompt count; subsequent inspection, single-image delivery and ordered comparisons passed through ACP/Codex fixtures. Guided setup, setup cancellation and hub quit/session removal also passed.
+
+Limitations: header checks do not verify decoded pixels or visual quality. Authenticated model vision is not established by local protocol fixtures. This updates the source checkout and local release binary; previously built distribution wheels do not include the new browser.

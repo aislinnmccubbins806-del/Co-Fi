@@ -1,0 +1,9 @@
+# Saved agent conversations and live logs
+
+Extended `/save-session` beyond provider metadata to enable bounded plaintext conversation snapshots in the per-user workspace data directory. Python captures accepted user messages and live assistant text; a serialized background worker sends snapshots to Rust. Raw tool output, approval details, environment-value reviews and replayed provider history are excluded. `/resume NAME` displays `[LOCAL HISTORY]` separately and never sends it as a new prompt.
+
+Rust validates identities, size and revision, writes atomically, and retains revision tombstones after deletion to prevent stale writers from overwriting recreated logs. The store is Windows-only like the current role backend. Snapshot failures are reported separately from metadata saving. Retention is bounded and marked when trimmed; abrupt termination can lose updates since the last snapshot.
+
+Focused tests cover real Rust save/load/remove, no automatic prompt on resume, final output before debounce, pending-history-load shutdown, bounded display restoration, token retirement, and draining already captured reply events on shutdown. Text still in flight from a provider after closing is not recoverable. The full Rust suite passed. An initial Python regression exposed tests closing only the provider manager rather than the hub and a stale terminal test double; these test lifecycle paths were corrected. Final regression results follow after the last shutdown-path change.
+
+Final regression: 494 Python CLI tests passed with one unavailable directory-symlink skip, using the rebuilt Rust command backend, Rust provider service, pixel-art adapter and isolated installed-OpenCode startup. The shared conversation-drain path now applies to both `/agent close` and whole-hub shutdown. Seven focused conversation tests cover the live-log lifecycle. These checks do not establish authenticated-provider restoration beyond the separately supplied user evidence.

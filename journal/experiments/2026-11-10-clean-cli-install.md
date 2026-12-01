@@ -1,0 +1,9 @@
+# Fresh editable CLI installation
+
+Added `scripts/verify-clean-cli-install.py --run` to verify the documented editable-checkout installation independently of the active source tree and virtual environment. It copies CLI source and shared resources to a new workspace fixture, uses installed host setuptools to build an editable wheel without fetching dependencies, then creates a fresh venv and installs the wheel with that venv's pip using `--no-index --no-deps`. Runtime checks remove inherited Python path overrides and disable user site packages. Fixture app data is isolated; no real provider credentials or sessions are used.
+
+Run `.tools/clean-cli-install-u23xjtio/report.json` passed: offline installation; venv isolation; installed companion and hub `--help` entrypoints; imported module located inside the copied checkout; Caffie template discovery; init/sweep/next-quest/export with parseable JSON; unchanged project TODO file and no extra project files; copied launcher help. Artifacts remain for review.
+
+An actual Windows pseudo-terminal subsequently ran the copied launcher with a relative workspace path. The hub displayed the disposable user project, `/New Agent` opened provider selection, cancellation returned without creating a session, `/caffie` followed by `kiro` displayed the Caffie instructions for review, and cancellation plus `/quit` exited 0. No provider was launched or model prompted.
+
+This establishes fresh-environment editable CLI behavior on the installed Windows/Python machine, not a clean operating system, standalone wheel, downloaded dependency installation, Rust backend build, full game installation or authenticated provider setup. Source-relative role templates and creative scripts mean the repository layout remains part of the supported installation. Those wider release requirements remain open.

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/command-request.schema.json",
+  "title": "Cof-Ai local command proposal",
+  "description": "A proposal only. Validation does not authorize or execute the command.",
+  "type": "object",
+  "required": ["version", "argv", "cwd", "timeout_ms", "output_limit_bytes"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1, 2]},
+    "argv": {
+      "type": "array",
+      "description": "On Windows the first argument must resolve before approval to an existing direct .exe; batch files and implicit shell lookup are unsupported. Bare names are looked up only in absolute PATH entries.",
+      "minItems": 1,
+      "maxItems": 128,
+      "prefixItems": [{"type": "string", "minLength": 1, "maxLength": 8192, "pattern": "^[^\\u0000]*$"}],
+      "items": {"type": "string", "maxLength": 8192, "pattern": "^[^\\u0000]*$"}
+    },
+    "cwd": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^[^\\u0000]*$"},
+    "timeout_ms": {"type": "integer", "minimum": 1000, "maximum": 3600000},
+    "output_limit_bytes": {"type": "integer", "minimum": 1024, "maximum": 1048576},
+    "env": {
+      "type": "array", "maxItems": 128,
+      "description": "Version 2 overrides inherited environment. The backend additionally bounds total UTF-8 bytes and UTF-16 units, and rejects duplicate names using case-insensitive Windows comparison. Values are not included in the default inspection or audit.",
+      "items": {
+        "type": "object", "required": ["name", "value"], "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[^=\\u0000-\\u001f\\u007f]*$"},
+          "value": {"type": "string", "maxLength": 8192, "pattern": "^[^\\u0000]*$"}
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {"properties": {"version": {"const": 1}}, "not": {"required": ["env"]}},
+    {"properties": {"version": {"const": 2}}, "required": ["env"]}
+  ],
+  "additionalProperties": false
+}

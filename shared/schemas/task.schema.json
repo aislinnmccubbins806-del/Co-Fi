@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cof-ai.local/schemas/task.schema.json",
+  "title": "Companion Task Evidence",
+  "type": "object",
+  "required": ["text", "source", "status"],
+  "properties": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 240},
+    "source": {"type": "string", "enum": ["TODO.md", "TASKS.md"]},
+    "status": {"type": "string", "enum": ["open", "blocked", "complete"]}
+  },
+  "additionalProperties": false
+}

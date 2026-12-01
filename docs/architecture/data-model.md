@@ -1,0 +1,7 @@
+# Data model
+
+The shared JSON Schemas in `shared/schemas/` describe project state, task evidence, quests, game progress, agent roles and portions of the command interface. Companion state is authoritative for local project signals and quest status. The custom game keeps separate local progress such as coins and unlocked sections. Companion records use UTC ISO-8601 timestamps where timestamps are defined; this is not a guarantee about provider-supplied data.
+
+Companion workspace-specific app-data keys use a SHA-256 digest prefix of the canonical path. The local agent hub also passes the selected workspace to provider processes, including the ACP `cwd` field when creating or loading a session. A provider can inspect that path and may transmit information according to its own configuration and service behavior; do not assume that it remains private. The manually copied `companion handoff` is a separate feature and excludes the workspace path.
+
+The Windows Rust command backend implements proposal versions 1 and 2 and a versioned command status; output is retrieved separately. `terminal-input-request.schema.json` describes version 1 of the private preview `experimental.input.propose` parameters. The service also accepts the earlier unversioned shape for compatibility. The schema itself does not enable input or authorize a write. See the [developer guide](../manual/developer-guide.md) for negotiation and limitations.

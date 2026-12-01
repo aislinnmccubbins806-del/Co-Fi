@@ -1,0 +1,5 @@
+# Working-directory handle during launch
+
+The Windows command worker now opens the approved canonical working directory with read access and without delete sharing, checks the open directory and canonical path, and holds its handle until process creation returns. It fails before launch if the directory cannot be opened or checked. This protects the final directory from rename while held; ancestor paths and later changes remain outside this guarantee, and the runner is not a sandbox.
+
+The first test using a zero-access handle showed that it did not block a rename, so the implementation was changed to request read access. A Windows test then confirmed rename fails while the guard is held and succeeds after release. The six real runner tests passed, including the redirected-junction case, as did the hub direct-command test and all 16 ACP terminal integration tests with the rebuilt backend. More restrictive directory ACLs may prevent this read-access check even where a process could otherwise traverse the directory.

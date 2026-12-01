@@ -1,0 +1,7 @@
+# Codex image input
+
+Extended `/image` from supported ACP sessions to Codex app-server sessions. Rust still reads and bounds the workspace image and produces the base64 snapshot. The Codex adapter sends text plus an image data URL to the selected thread; it does not use a mutable local path. Existing setup, readiness, explicit submission and transcript metadata behavior remain in place. Help and Caffie guidance now describe both provider routes.
+
+Protocol evidence: installed `codex app-server generate-json-schema --out .tools/codex-image-schema` succeeded, with ImageUserInput accepting type image and url. Official app-server documentation lists image and localImage input forms: https://learn.chatgpt.com/docs/app-server . Schema generation emitted a home-directory warning but completed; no inference request or credential change was performed.
+
+Validation: six image tests and 19 Codex adapter tests passed. The command-level test uses the real Rust packager and Codex adapter with a captured transport request, verifying exact PNG bytes, selected thread, one dispatch and no base64 in the local log call. Adapter tests cover PNG/JPEG MIME mapping. This is protocol construction evidence, not authenticated app-server data-URL acceptance or model vision. An authenticated vision check remains required. Claude/API chat attachment support and automatic creative-helper image forwarding remain open.
